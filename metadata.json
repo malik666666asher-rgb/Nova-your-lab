@@ -1,0 +1,6 @@
+{
+  "name": "NOVA LAB",
+  "description": "Explore. Experiment. Discover. An interactive science, anatomy, space exploration, virtual laboratory, and AI-powered educational universe created by Asher Abbas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

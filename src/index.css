@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --nova-bg: #f8fafc;
+  --nova-surface: #ffffff;
+  --nova-surface-alt: #f1f5f9;
+  --nova-border: #e2e8f0;
+  --nova-text: #0f172a;
+  --nova-muted: #475569;
+  --nova-accent: #0284c7;
+  --nova-accent-soft: rgba(2, 132, 199, 0.1);
+}
+
+.dark {
+  --nova-bg: #070b14;
+  --nova-surface: #0d1526;
+  --nova-surface-alt: #131d33;
+  --nova-border: #1e2d4a;
+  --nova-text: #f1f5f9;
+  --nova-muted: #94a3b8;
+  --nova-accent: #06b6d4;
+  --nova-accent-soft: rgba(6, 182, 212, 0.14);
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--nova-bg);
+  color: var(--nova-text);
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+.dark body,
+html.dark {
+  letter-spacing: 0.005em;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Text size accessibility scaling */
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+html[data-text-size="xlarge"] {
+  font-size: 125%;
+}
+
+/* Safe area helpers for mobile PWAs */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Eco mode & reduced motion performance overrides */
+html[data-eco="true"] *,
+html[data-eco="true"] *::before,
+html[data-eco="true"] *::after,
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom sleek range slider */
+input[type="range"].nova-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--nova-border);
+  outline: none;
+}
+
+input[type="range"].nova-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--nova-accent);
+  border: 2px solid var(--nova-surface);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+input[type="range"].nova-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--nova-accent);
+  border: 2px solid var(--nova-surface);
+  cursor: pointer;
+}
+
+/* Clean print stylesheet for Teacher Zone worksheets */
+@media print {
+  .no-print,
+  header,
+  aside,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Thin scrollbars for panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
